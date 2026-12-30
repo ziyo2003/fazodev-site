@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ziyo2003.github.io/fazodev-site/sitemap.xml

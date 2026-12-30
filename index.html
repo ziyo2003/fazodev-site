@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FazoDev — sayt testerlash va veb-dasturlash</title>
+<meta name="claude:search" content="FazoDev — sayt testerlash va veb-dasturlash xizmatlari uchun landing sahifa. Mijoz xizmatlar ro'yxatini ko'radi, ish jarayonini o'qiydi va buyurtma formasini to'ldiradi; forma ma'lumotlari Telegram orqali @fazodev ga yuboriladi. Qorong'i, texnik-jurnal uslubidagi dizayn, terminal ko'rinishidagi hero bloki bilan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #10141c;
+    --bg-panel: #181e29;
+    --bg-panel-2: #1e2531;
+    --line: #2a3242;
+    --text: #eef0ea;
+    --text-dim: #8d96a6;
+    --accent: #e3b23c;
+    --accent-dim: #8a6a26;
+    --ok: #6fbf8b;
+    --fail: #d9705f;
+    --radius: 2px;
+  }
+
+  * { box-sizing: border-box; }
+
+  html {
+    scroll-padding-top: calc(72px + env(safe-area-inset-top, 0px));
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "IBM Plex Sans", system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0 0 auto;
+    height: env(safe-area-inset-top, 0px);
+    z-index: 10;
+    background: var(--bg);
+  }
+
+  h1, h2, h3 {
+    font-family: "Fraunces", Georgia, serif;
+    font-weight: 600;
+    line-height: 1.12;
+    margin: 0;
+  }
+
+  p { margin: 0; }
+
+  a { color: inherit; }
+
+  .wrap {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 28px;
+  }
+
+  /* header */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    padding-top: env(safe-area-inset-top, 0px);
+    background: rgba(16,20,28,0.88);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--line);
+  }
+  header .wrap {
+    height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .logo {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 15px;
+    letter-spacing: 0.02em;
+  }
+  .logo span { color: var(--accent); }
+  nav { display: flex; gap: 28px; }
+  nav a {
+    text-decoration: none;
+    color: var(--text-dim);
+    font-size: 14.5px;
+  }
+  nav a:hover { color: var(--text); }
+  .nav-cta {
+    border: 1px solid var(--accent-dim);
+    padding: 8px 16px;
+    border-radius: var(--radius);
+    color: var(--accent) !important;
+  }
+  .nav-cta:hover { background: rgba(227,178,60,0.08); }
+
+  /* hero */
+  .hero {
+    padding: 76px 0 72px;
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 56px;
+    align-items: center;
+  }
+  .hero h1 {
+    font-size: clamp(34px, 4.6vw, 54px);
+    max-width: 11.5ch;
+  }
+  .hero .lede {
+    margin-top: 22px;
+    max-width: 46ch;
+    color: var(--text-dim);
+    font-size: 17px;
+  }
+  .hero .cta-row {
+    margin-top: 34px;
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .btn {
+    display: inline-block;
+    padding: 13px 26px;
+    border-radius: var(--radius);
+    font-size: 15px;
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+    border: 1px solid transparent;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: #1a1406;
+  }
+  .btn-primary:hover { background: #eec56a; }
+  .btn-ghost {
+    border-color: var(--line);
+    color: var(--text);
+  }
+  .btn-ghost:hover { border-color: var(--text-dim); }
+
+  /* terminal panel */
+  .term {
+    background: var(--bg-panel);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.35);
+  }
+  .term-bar {
+    display: flex;
+    gap: 7px;
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--line);
+  }
+  .term-bar i {
+    width: 9px; height: 9px; border-radius: 50%;
+    background: #3a4254;
+    display: block;
+  }
+  .term pre {
+    margin: 0;
+    padding: 20px 20px 24px;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 13.2px;
+    line-height: 1.85;
+    color: #b9c0cd;
+    white-space: pre-wrap;
+  }
+  .term .ok { color: var(--ok); }
+  .term .fail { color: var(--fail); }
+  .term .dim { color: #596074; }
+  .term .path { color: var(--accent); }
+
+  /* sections */
+  section { padding: 64px 0; border-top: 1px solid var(--line); }
+  .eyebrow-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+  }
+  .eyebrow-row h2 { font-size: clamp(26px, 3vw, 34px); }
+  .eyebrow-row .count {
+    font-family: "IBM Plex Mono", monospace;
+    color: var(--text-dim);
+    font-size: 14px;
+  }
+
+  /* services */
+  .services {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+  }
+  .service {
+    background: var(--bg-panel);
+    padding: 32px;
+  }
+  .service h3 { font-size: 21px; margin-bottom: 14px; }
+  .service p { color: var(--text-dim); font-size: 15px; max-width: 42ch; }
+  .service ul {
+    margin: 18px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .service li {
+    color: var(--text);
+    font-size: 14.5px;
+    padding: 7px 0;
+    border-top: 1px solid var(--line);
+    display: flex;
+    gap: 10px;
+  }
+  .service li:first-child { border-top: none; }
+  .service li::before {
+    content: "—";
+    color: var(--accent);
+  }
+
+  /* process */
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+  }
+  .step { position: relative; padding-left: 26px; }
+  .step .n {
+    position: absolute; left: 0; top: 2px;
+    font-family: "IBM Plex Mono", monospace;
+    color: var(--accent);
+    font-size: 14px;
+  }
+  .step h3 { font-size: 18px; margin-bottom: 8px; }
+  .step p { color: var(--text-dim); font-size: 14.5px; }
+
+  /* form */
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 44px;
+  }
+  .form-note h2 { font-size: clamp(26px, 3vw, 32px); max-width: 14ch; }
+  .form-note p {
+    margin-top: 16px;
+    color: var(--text-dim);
+    font-size: 15px;
+    max-width: 38ch;
+  }
+  .form-note .handle {
+    margin-top: 26px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 14px;
+    color: var(--text-dim);
+    border: 1px solid var(--line);
+    padding: 10px 14px;
+    border-radius: var(--radius);
+  }
+  .handle .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); }
+
+  form {
+    background: var(--bg-panel);
+    border: 1px solid var(--line);
+    padding: 28px;
+    border-radius: 6px;
+  }
+  .field { margin-bottom: 18px; }
+  .field label {
+    display: block;
+    font-size: 13.5px;
+    color: var(--text-dim);
+    margin-bottom: 7px;
+  }
+  .field input,
+  .field select,
+  .field textarea {
+    width: 100%;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    color: var(--text);
+    padding: 11px 13px;
+    border-radius: var(--radius);
+    font-family: inherit;
+    font-size: 14.5px;
+  }
+  .field input:focus,
+  .field select:focus,
+  .field textarea:focus {
+    outline: 2px solid var(--accent-dim);
+    outline-offset: 1px;
+    border-color: var(--accent-dim);
+  }
+  .field textarea { resize: vertical; min-height: 92px; }
+  .submit-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-top: 22px;
+  }
+  .submit-row .btn { border: none; width: 100%; text-align: center; }
+  #status {
+    margin-top: 14px;
+    font-size: 13.5px;
+    color: var(--text-dim);
+    min-height: 1.4em;
+  }
+  #status.sent { color: var(--ok); }
+
+  footer {
+    border-top: 1px solid var(--line);
+    padding: 34px 0 calc(34px + env(safe-area-inset-bottom, 0px));
+  }
+  footer .wrap {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px;
+    color: var(--text-dim);
+    font-size: 13.5px;
+  }
+
+  @media (max-width: 820px) {
+    .hero { grid-template-columns: 1fr; padding-top: 48px; }
+    .services { grid-template-columns: 1fr; }
+    .steps { grid-template-columns: 1fr; gap: 26px; }
+    .form-grid { grid-template-columns: 1fr; gap: 30px; }
+    nav { display: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="logo">fazo<span>dev</span></div>
+    <nav>
+      <a href="#xizmatlar">Xizmatlar</a>
+      <a href="#jarayon">Jarayon</a>
+      <a href="#buyurtma" class="nav-cta">Buyurtma berish</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" style="border-top: none;">
+    <div class="wrap" style="display:contents;">
+      <div>
+        <h1>Saytingiz ishga tushishdan oldin sinovdan o'tsin.</h1>
+        <p class="lede">Biz sayt va ilovalarni testerlaymiz, zaif joylarini topamiz, kerak bo'lsa dizayn va dasturlash ishlarini ham bajaramiz — buyurtmani bir forma orqali qoldirasiz.</p>
+        <div class="cta-row">
+          <a href="#buyurtma" class="btn btn-primary">Buyurtma qoldirish</a>
+          <a href="#xizmatlar" class="btn btn-ghost">Xizmatlarni ko'rish</a>
+        </div>
+      </div>
+      <div class="term">
+        <div class="term-bar"><i></i><i></i><i></i></div>
+        <pre><span class="dim">$</span> fazodev test run <span class="path">--target=sayt</span>
+<span class="dim">→</span> login formasi ............ <span class="ok">OK</span>
+<span class="dim">→</span> to'lov sahifasi ........... <span class="fail">XATO</span>
+<span class="dim">→</span> mobil ko'rinish ........... <span class="ok">OK</span>
+<span class="dim">→</span> yuklama tezligi ........... <span class="ok">OK</span>
+<span class="dim">→</span> xavfsizlik tekshiruvi ..... <span class="fail">XATO</span>
+
+<span class="dim">2 muammo topildi. Hisobot tayyorlanmoqda…</span></pre>
+      </div>
+    </div>
+  </section>
+
+  <section id="xizmatlar">
+    <div class="wrap">
+      <div class="eyebrow-row">
+        <h2>Nima qilamiz</h2>
+        <span class="count">2 ta yo'nalish</span>
+      </div>
+      <div class="services">
+        <div class="service">
+          <h3>Sayt testerlash</h3>
+          <p>Saytingiz ishga tushishdan oldin yoki ishlab turgan holatda to'liq tekshiramiz: nimalar buzilgan, qayerda sekinlik bor, nima xavfli.</p>
+          <ul>
+            <li>Funksional tekshiruv — formalar, tugmalar, havolalar</li>
+            <li>Mobil va turli brauzerlarda ko'rinishi</li>
+            <li>Yuklanish tezligi va barqarorlik</li>
+            <li>Asosiy xavfsizlik zaifliklarini aniqlash</li>
+            <li>Topilgan xatolar bo'yicha yozma hisobot</li>
+          </ul>
+        </div>
+        <div class="service">
+          <h3>Veb-dizayn va dasturlash</h3>
+          <p>Yangi sayt yoki ilova kerak bo'lsa — dizaynidan tortib ishlab chiqarishgacha birga olib boramiz.</p>
+          <ul>
+            <li>Landing va korporativ saytlar</li>
+            <li>UI/UX dizayn</li>
+            <li>Frontend va backend dasturlash</li>
+            <li>Mavjud saytni yangilash yoki tuzatish</li>
+            <li>Texnik xizmat ko'rsatish</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="jarayon">
+    <div class="wrap">
+      <div class="eyebrow-row">
+        <h2>Qanday ishlaymiz</h2>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <span class="n">01</span>
+          <h3>So'rov</h3>
+          <p>Formani to'ldirasiz, biz qisqa vaqt ichida Telegram orqali bog'lanamiz.</p>
+        </div>
+        <div class="step">
+          <span class="n">02</span>
+          <h3>Tahlil</h3>
+          <p>Saytingiz yoki loyihangizni ko'rib chiqamiz, narx va muddatni kelishamiz.</p>
+        </div>
+        <div class="step">
+          <span class="n">03</span>
+          <h3>Hisobot / Natija</h3>
+          <p>Test bo'lsa — topilgan muammolar hisoboti, loyiha bo'lsa — tayyor ish topshiriladi.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="buyurtma">
+    <div class="wrap form-grid">
+      <div class="form-note">
+        <h2>Buyurtma qoldiring</h2>
+        <p>Formani to'ldiring — "Yuborish" tugmasi bosilganda Telegram ochiladi va xabar tayyor holda turadi, sizga faqat yuborish qoladi.</p>
+        <div class="handle"><span class="dot"></span> @fazodev</div>
+      </div>
+
+      <form id="order-form">
+        <div class="field">
+          <label for="name">Ismingiz</label>
+          <input type="text" id="name" required>
+        </div>
+        <div class="field">
+          <label for="phone">Telefon raqam</label>
+          <input type="tel" id="phone" placeholder="+998 __ ___ __ __" required>
+        </div>
+        <div class="field">
+          <label for="service">Xizmat turi</label>
+          <select id="service">
+            <option>Sayt testerlash</option>
+            <option>Veb-dizayn / dasturlash</option>
+            <option>Ikkalasi ham</option>
+            <option>Aniqlashtirish kerak</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="details">Loyiha haqida qisqacha</label>
+          <textarea id="details" placeholder="Sayt manzili, muammo yoki nima kerakligi haqida yozing"></textarea>
+        </div>
+        <div class="submit-row">
+          <button type="submit" class="btn btn-primary">Telegram orqali yuborish</button>
+        </div>
+        <div id="status"></div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>fazodev</span>
+    <span>Telegram: @fazodev</span>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('order-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = document.getElementById('name').value.trim();
+    var phone = document.getElementById('phone').value.trim();
+    var service = document.getElementById('service').value;
+    var details = document.getElementById('details').value.trim();
+    var status = document.getElementById('status');
+
+    if (!name || !phone) {
+      status.textContent = "Ism va telefon raqamni kiriting.";
+      status.classList.remove('sent');
+      return;
+    }
+
+    var lines = [
+      "Yangi buyurtma — fazodev sayti orqali",
+      "Ism: " + name,
+      "Telefon: " + phone,
+      "Xizmat: " + service
+    ];
+    if (details) lines.push("Loyiha haqida: " + details);
+
+    var text = encodeURIComponent(lines.join("\n"));
+    window.open("https://t.me/fazodev?text=" + text, "_blank");
+
+    status.textContent = "Telegram ochildi — xabarni yuborishni unutmang.";
+    status.classList.add('sent');
+  });
+</script>
+
+</body>
+</html>
